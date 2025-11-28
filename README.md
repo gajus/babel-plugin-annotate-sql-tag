@@ -36,3 +36,5 @@ const foo = async () => {
 ## Motivation
 
 It makes it easier to discover the origin of the SQL query.
+
+Compatible with [sqlcommenter](https://google.github.io/sqlcommenter/).
