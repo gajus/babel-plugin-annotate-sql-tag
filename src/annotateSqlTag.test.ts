@@ -100,6 +100,22 @@ pluginTester({
       `,
       title: 'ignores non-sql.type tagged templates',
     },
+    {
+      code: multiline`
+        const executeVoid = async () => {
+          await pool.query(sql.typeAlias('void')\`INSERT INTO logs (message) VALUES ($1)\`);
+        };
+      `,
+      output: multiline`
+        const executeVoid = async () => {
+          await pool.query(sql.typeAlias(
+            "void"
+          )\`/*route='src/components/test.ts',action='executeVoid'*/
+        INSERT INTO logs (message) VALUES ($1)\`);
+        };
+      `,
+      title: 'adds file path comment to sql.typeAlias() template string',
+    },
   ],
 });
 

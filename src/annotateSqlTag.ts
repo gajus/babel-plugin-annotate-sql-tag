@@ -11,7 +11,7 @@ export default declare((api) => {
     TaggedTemplateExpression(tagPath) {
       const tag = tagPath.node.tag;
 
-      // Check if it's a sql.type() tagged template
+      // Check if it's a sql.type() or sql.typeAlias() tagged template
       if (!t.isCallExpression(tag)) {
         return;
       }
@@ -22,14 +22,18 @@ export default declare((api) => {
         return;
       }
 
+      if (!t.isIdentifier(callee.object, { name: 'sql' })) {
+        return;
+      }
+
       if (
-        !t.isIdentifier(callee.object, { name: 'sql' }) ||
-        !t.isIdentifier(callee.property, { name: 'type' })
+        !t.isIdentifier(callee.property, { name: 'type' }) &&
+        !t.isIdentifier(callee.property, { name: 'typeAlias' })
       ) {
         return;
       }
 
-      // We found a sql.type() tagged template
+      // We found a sql.type() or sql.typeAlias() tagged template
       const quasi = tagPath.node.quasi;
 
       if (!quasi.quasis.length) {
